@@ -1,0 +1,277 @@
+/* =============== Global Reset & Base =============== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg-1: #08090b;
+  --bg-2: #0f1720;
+  --card-bg: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.04);
+  --accent: #ff3d6b; /* magenta-ish */
+  --accent-2: #ffd54a; /* gold */
+  --muted: rgba(255,255,255,0.65);
+}
+html, body, #root {
+  background: radial-gradient(circle at top, #141414 0%, #0a0a0a 100%) !important;
+}
+.heart-btn.active {
+  color: red;
+}
+
+
+body {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #222;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: 48px;
+  min-height: 100vh;
+}
+
+
+
+
+
+/* =============== NAVBAR =============== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(8px) saturate(120%);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+
+/* Left / Logo */
+.nav-left {
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+.logo {
+  font-weight:700;
+  letter-spacing:1px;
+  color: var(--accent-2);
+  font-size: 18px;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: transform .18s ease;
+}
+.logo:hover { transform: translateY(-2px); }
+
+/* Center Nav links */
+.nav-center {
+  display:flex;
+  gap: 18px;
+  align-items:center;
+}
+.nav-link {
+  color: rgba(255,255,255,0.85);
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 10px;
+  border-radius:8px;
+  transition: all .18s ease;
+  font-size:14px;
+}
+.nav-link:hover { color: var(--accent); transform: translateY(-2px); }
+.nav-link.active {
+  background: linear-gradient(90deg, rgba(255,61,107,0.12), rgba(255,213,74,0.06));
+  color: var(--accent-2);
+  box-shadow: 0 6px 24px rgba(255,61,107,0.06);
+}
+
+/* Right area (keeps space for future items) */
+.nav-right { display:flex; gap:12px; align-items:center; }
+
+/* =============== SEARCH FORM =============== */
+.form {
+  max-width:1100px;
+  margin: 20px auto;
+  display:flex;
+  gap:12px;
+  padding: 12px;
+  align-items:center;
+  width: calc(100% - 40px);
+}
+.input {
+  flex:1;
+  padding:12px 16px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.03);
+  color: #e9eef8;
+  font-size: 15px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+.search-btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), #ff7a94);
+  color: #0b0b0b;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow: 0 8px 20px rgba(255,61,107,0.12);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.search-btn:active { transform: translateY(1px) }
+
+/* =============== MOVIES GRID =============== */
+.home { max-width:1200px; margin: 8px auto 60px; padding: 10px 16px; }
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 22px;
+  align-items:start;
+}
+
+/* =============== MOVIE CARD =============== */
+.movie-card{
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform .28s cubic-bezier(.2,.9,.22,1), box-shadow .28s ease;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  min-height: 300px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Poster */
+.movie-poster {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 280px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+}
+.movie-poster img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  transition: transform .5s ease;
+}
+
+/* hover effect */
+.movie-card:hover{
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(2,6,23,0.75), 0 8px 40px rgba(255,61,107,0.06);
+}
+.movie-card:hover .movie-poster img{
+  transform: scale(1.06);
+  filter: saturate(1.05) contrast(1.03);
+}
+
+/* Title overlay (bottom) */
+.movie-info{
+  padding: 12px 14px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.4));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.movie-info h2{
+  font-size:16px;
+  color: #ffffff;
+  letter-spacing: .2px;
+}
+.movie-info p{
+  font-size:13px;
+  color: var(--muted);
+  font-weight:600;
+}
+
+/* subtle shine bar on hover */
+.movie-card::after{
+  content: "";
+  position:absolute;
+  left:-50%;
+  top:-40%;
+  width:40%;
+  height:140%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.03), rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+  transform: rotate(20deg);
+  transition: left .9s ease;
+  pointer-events:none;
+}
+.movie-card:hover::after{
+  left:120%;
+}
+
+/* =============== Heart / Favorite Button =============== */
+.heart-btn{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index:25;
+  width:44px;
+  height:44px;
+  border-radius: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  border:none;
+  cursor:pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  color: #ffb6c1;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  transition: transform .14s ease, box-shadow .14s ease, color .14s ease;
+  backdrop-filter: blur(6px);
+}
+.heart-btn:hover{ transform: translateY(-4px); box-shadow: 0 14px 30px rgba(255,61,107,0.12); }
+.heart-btn:active{ transform: scale(.98); }
+
+/* Active (favorited) style - use .fav class when toggled */
+.heart-btn.fav{
+  color: white;
+  background: linear-gradient(90deg, rgba(255,61,107,0.95), rgba(255,165,120,0.95));
+  box-shadow: 0 12px 28px rgba(255,61,107,0.18), 0 0 30px rgba(255,61,107,0.14) inset;
+}
+
+/* a small floating badge glow when favorited */
+.heart-btn.fav::after{
+  content: "";
+  position:absolute;
+  inset: -6px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 20% 20%, rgba(255,61,107,0.12), transparent 30%);
+  filter: blur(6px);
+  z-index:-1;
+}
+
+/* =============== EMPTY / FAVORITES PAGE =============== */
+.favorites-page{
+  max-width:1100px;
+  margin:40px auto;
+  padding: 20px;
+  text-align:center;
+}
+.favorites-page h2{ font-size:24px; color: var(--accent-2); margin-bottom:10px; }
+.favorites-page h5{ color: var(--muted); font-weight:600; }
+
+/* =============== RESPONSIVE TWEAKS =============== */
+@media (max-width:900px){
+  .movies-grid{ gap:16px; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); }
+  .movie-card{ min-height: 260px; }
+  .movie-poster{ min-height: 220px; }
+  .form{ width: calc(100% - 28px); margin: 14px auto; padding:8px; gap:8px; }
+  .logo { font-size:16px; }
+}
+@media (max-width:520px){
+  .nav-center{ display:none; } /* simplify nav on tiny screens */
+  .logo{ font-size:15px; }
+  .heart-btn{ width:40px; height:40px; font-size:16px; top:10px; right:10px; }
+}
